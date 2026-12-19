@@ -11,6 +11,10 @@ updates:
     # same as min-release-age in .npmrc
     cooldown:
       default-days: 7
+    ignore:
+      # 2.x is a rewrite with no compatibility, and 1.2 has no open advisories
+      - dependency-name: "node-telegram-bot-api"
+        update-types: ["version-update:semver-major"]
     commit-message:
       prefix: "chore(deps)"
     groups:
