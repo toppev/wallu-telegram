@@ -60,6 +60,7 @@ bot.setMyCommands([
   { command: 'wallu_remove', description: 'Remove configuration (admin only)' }
 ])
   .then(() => console.log('Commands set up successfully'))
+  .catch(error => console.error('Error setting commands:', errorText(error)))
 
 // Helper function to check if user is admin
 async function isAdmin(chatId, userId, verbose) {
@@ -290,7 +291,7 @@ bot.on('message', withErrorHandling(async (msg) => {
 
     if (response.data?.response?.message) {
       await sendMarkdownMessage(chatId, response.data.response.message, {
-        reply_to_message_id: msg.message_id,
+        reply_parameters: { message_id: msg.message_id },
       })
       console.log(`Answered in chat ${chatId} (` + (chatTitle || 'private') + `)`)
     }
@@ -360,7 +361,7 @@ async function sendMarkdownMessage(chatId, text, form = {}) {
   } catch (error) {
     console.error('Error sending Markdown message:', errorText(error))
     // on 400 error try without markdown
-    if (error.response && error.response.statusCode === 400) {
+    if (error.response && error.response.status === 400) {
       await bot.sendMessage(chatId, text, form)
     }
   }

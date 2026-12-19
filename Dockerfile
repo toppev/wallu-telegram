@@ -1,16 +1,8 @@
 # tag, not a digest, so `docker compose build --pull` picks up node patches. 26 = active LTS, -slim = Debian trixie
 FROM node:26-slim AS deps
 WORKDIR /app
-# better-sqlite3 is native and .npmrc turns install scripts off, so build it here instead - from source,
-# which keeps it inside the integrity-checked npm tarball (the default downloads a binary from GitHub)
-RUN apt-get update && apt-get install -y --no-install-recommends python3 make g++ \
-    && rm -rf /var/lib/apt/lists/*
 COPY package.json package-lock.json .npmrc ./
-ENV npm_config_build_from_source=true
-RUN npm ci --omit=dev && npm rebuild better-sqlite3 --ignore-scripts=false
-
-FROM deps AS deps-dev
-RUN npm ci && npm rebuild better-sqlite3 --ignore-scripts=false
+RUN npm ci --omit=dev
 
 FROM node:26-slim AS base
 WORKDIR /app
@@ -27,5 +19,5 @@ CMD ["sh", "-c", "node src/db/migrate.js && exec node src/index.js"]
 
 FROM base AS dev
 ENV NODE_ENV=development
-COPY --from=deps-dev --chown=node:node /app/node_modules ./node_modules
-CMD ["sh", "-c", "node src/db/migrate.js && exec node_modules/.bin/nodemon src/index.js"]
+COPY --from=deps --chown=node:node /app/node_modules ./node_modules
+CMD ["sh", "-c", "node src/db/migrate.js && exec node --watch src/index.js"]
