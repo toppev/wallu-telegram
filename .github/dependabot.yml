@@ -1,0 +1,25 @@
+# One grouped PR a month for minor/patch updates and one for majors. Security updates are a repo setting, ignore the schedule and
+# cooldown, and share one PR through the security group.
+# There is no CI here, so before merging check that the image builds and the bot starts: docker compose --profile dev up --build
+# The node base image isn't listed: the tag floats and start-prod.sh builds with --pull. Its major (LTS) is bumped by hand.
+version: 2
+updates:
+  - package-ecosystem: "npm"
+    directory: "/"
+    schedule:
+      interval: "monthly"
+    # same as min-release-age in .npmrc
+    cooldown:
+      default-days: 7
+    commit-message:
+      prefix: "chore(deps)"
+    groups:
+      npm:
+        patterns: ["*"]
+        update-types: ["minor", "patch"]
+      npm-major:
+        patterns: ["*"]
+        update-types: ["major"]
+      npm-security:
+        applies-to: security-updates
+        patterns: ["*"]
