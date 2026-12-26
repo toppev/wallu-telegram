@@ -23,6 +23,11 @@ const setupStates = new Map()
 
 let botInfo = {}
 
+// Only the hosted bot is shut down, self-hosted copies (another username) don't show this
+const shutdownNotice = () => botInfo.username === 'WalluChatBot' ? `
+⚠️ This hosted bot stops on January 18, 2027. To keep using Wallu on Telegram, run your own copy: https://docs.wallubot.com/docs/integrations/telegram
+` : ''
+
 // Log errors by their stack (+ the Wallu API's response for an AxiosError), never the whole error: printing an AxiosError
 // dumps its request config, i.e. the chat's Wallu API key (X-API-Key), and a Telegram API error can carry the request url with our bot token
 const errorText = (error) => {
@@ -80,10 +85,10 @@ async function isAdmin(chatId, userId, verbose) {
 
 // Help command
 bot.onText(/\/wallu_help/, withErrorHandling(async (msg) => {
-  await sendMarkdownMessage(msg.chat.id, WALLU_HELP_TEXT)
+  await sendMarkdownMessage(msg.chat.id, WALLU_HELP_TEXT + shutdownNotice())
 }))
 bot.onText(/\/help/, withErrorHandling(async (msg) => {
-  await sendMarkdownMessage(msg.chat.id, WALLU_HELP_TEXT)
+  await sendMarkdownMessage(msg.chat.id, WALLU_HELP_TEXT + shutdownNotice())
 }))
 // Setup command - Initiates API key setup via private message
 bot.onText(/\/wallu_setup/, withErrorHandling(async (msg) => {
@@ -142,7 +147,7 @@ async function startApiKeySetup(userId, targetChatId) {
   await bot.sendMessage(userId, `
 Please enter your Wallu API key to be used in ${chatName}.
 You can create a new API key here: https://panel.wallubot.com/addons
-`,
+${shutdownNotice()}`,
     { reply_markup: keyboard })
   setupStates.set(userId, {
     state: 'AWAITING_API_KEY',

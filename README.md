@@ -1,5 +1,10 @@
 # Wallu Telegram
 
+> [!IMPORTANT]
+> **This project is no longer maintained, and the hosted bot (@WalluChatBot) stops on January 18, 2027.** You can still run your own copy with your Wallu
+> API key (see [Self-hosting](#self-hosting-prerequisites)), use it as a reference for the [Wallu API](https://docs.wallubot.com/docs/api-developers/api) or
+> fork it. It won't get updates or fixes.
+
 A Telegram bot that integrates with [Wallu](https://wallubot.com) to provide intelligent support responses in your Telegram chats and groups. The bot uses
 Wallu's API to process messages and generate helpful responses.
 
@@ -19,7 +24,7 @@ Wallu's API to process messages and generate helpful responses.
 
 ## Bot Configuration
 
-1. Add the bot to your Telegram chat/group: [WalluChatBot](https://wallubot.com/telegram)
+1. [Start your own copy of the bot](#self-hosting-prerequisites) and add it to your Telegram chat/group
 2. Get your Wallu API key from [panel.wallubot.com/addons](https://panel.wallubot.com/addons)
 3. Use the `/wallu_setup` command to configure the bot (admin only). Use this command in the group/chat where you want Wallu to be active.
 4. Follow the bot's instructions to complete the setup.
@@ -31,7 +36,8 @@ send messages. Click members -> Wallu -> User permissions.
 ## Self-hosting Prerequisites
 
 - Docker and Docker Compose installed on your system
-- A Telegram Bot Token (get it from [@BotFather](https://t.me/BotFather))
+- A Telegram Bot Token (get it from [@BotFather](https://t.me/BotFather)). To answer in groups without being mentioned, turn the bot's privacy mode off
+  there too (`/setprivacy` -> Disable), before adding it to the group
 - A Wallu API key (get it from [Wallu Panel](https://panel.wallubot.com/addons))
 
 ## Self-hosting Quick Start
@@ -94,7 +100,7 @@ If you encounter any issues:
 
 - Visit [wallubot.com](https://wallubot.com) for general Wallu support
 - Check the [Wallu documentation](https://docs.wallubot.com) for API-related questions
-- Create an issue in this repository for bot-specific problems
+- This repository isn't maintained anymore, so issues here won't get fixed. You're welcome to fork it
 
 ## License
 
